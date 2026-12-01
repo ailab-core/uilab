@@ -38,6 +38,8 @@ const rehypeCodeOptions: RehypeCodeOptions = {
 export default defineConfig({
   mdxOptions: {
     // MDX options
+    // Images under /public are served by URL; importing them makes Vite warn.
+    remarkImageOptions: { useImport: false },
     rehypePlugins: [remarkNpm, [rehypeCode, rehypeCodeOptions]],
   },
 });
