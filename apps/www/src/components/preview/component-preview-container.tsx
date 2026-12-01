@@ -2,7 +2,8 @@ import React from "react";
 
 import { cn } from "@/lib/cn";
 
-interface ComponentPreviewContainerProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ComponentPreviewContainerProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   align?: "center" | "start" | "end";
   minHeight?: string;
   isBgSolid?: boolean;
@@ -23,7 +24,9 @@ export function ComponentPreviewContainer({
   style,
   ...props
 }: React.PropsWithChildren<ComponentPreviewContainerProps>) {
-  const [Component, Code] = React.Children.toArray(children) as React.ReactElement[];
+  const [Component, Code] = React.Children.toArray(
+    children,
+  ) as React.ReactElement[];
 
   const alignmentClasses = {
     center: "items-center justify-center",
@@ -33,12 +36,17 @@ export function ComponentPreviewContainer({
 
   return (
     <div
-      className={cn("component-preview-container group relative space-y-4 my-4 w-full", className)}
+      className={cn(
+        "component-preview-container group relative space-y-4 my-4 w-full",
+        className,
+      )}
       data-name={name}
       style={{ ...style, contain: style?.contain ?? "content" }}
       {...props}
     >
-      {!!description && <p className="text-muted-foreground mb-2 text-sm">{description}</p>}
+      {!!description && (
+        <p className="text-muted-foreground mb-2 text-sm">{description}</p>
+      )}
 
       {/* Preview Section */}
       <div
@@ -50,7 +58,10 @@ export function ComponentPreviewContainer({
           "flex",
         )}
       >
-        <div className="flex w-full items-center justify-center" style={{ minHeight }}>
+        <div
+          className="flex w-full items-center justify-center"
+          style={{ minHeight }}
+        >
           {Component}
         </div>
       </div>

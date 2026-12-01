@@ -1,31 +1,22 @@
 ---
 title: Tour
-description: Guided product tour that spotlights elements on the page and walks users through them step by step.
+description: Walk users through your app one step at a time, highlighting each part.
 isNew: true
 ---
-import { Callout } from "fumadocs-ui/components/callout";
-import { Step, Steps } from "fumadocs-ui/components/steps";
 
 <ComponentPreview name="tour-preview" />
 
 ## Introduction
-Tour dims the page, cuts a spotlight around a target element, and anchors a step card next to it. Steps are positioned with [Floating UI](https://floating-ui.com), and the buttons come from `uilab-core`.
+Tour dims the page, highlights one element, and shows a card next to it. Users click through the steps.
 
 ## Installation
-<Steps>
-<Step>
-Install via following command:
-<Callout type="info" title="Reminder">
-Following CLI command will install `@base-ui/react`, `@base-ui/utils` and `@floating-ui/react-dom` to your project.
-</Callout>
 ```package-install
 npx shadcn add @uilab-core/tour
 ```
-</Step>
-</Steps>
+This also installs `@base-ui/react`, `@base-ui/utils` and `@floating-ui/react-dom`.
 
-## Layout
-Import the parts and compose them together.
+## Usage
+Put the parts together like this. Add one `TourStep` per step.
 ```tsx
 import {
   Tour,
@@ -67,16 +58,16 @@ import {
 </Tour>
 ```
 
-`target` takes a CSS selector, a ref, or an element. Pass `stepFooter` to `Tour` to share one footer across every step instead of repeating it.
+`target` is the element to highlight: a CSS selector, a ref or an element. To use the same footer on every step, pass it once as `stepFooter` on `Tour`.
 
 ## Examples
 
 ### Controlled
-Control the open state and the current step from outside the tour with `value` and `onValueChange`.
+Use `value` and `onValueChange` to control the current step yourself.
 <ComponentPreview name="tour-controlled" />
 
 ### Custom spotlight styling
-Style the highlighted area with `TourSpotlightRing`:
+Style the highlight with classes on `TourSpotlightRing`:
 ```tsx
 <TourSpotlightRing className="rounded-lg border-2 border-primary" />
 <TourSpotlightRing className="rounded-xl ring-2 ring-blue-500 ring-offset-2" />
@@ -85,7 +76,7 @@ Style the highlighted area with `TourSpotlightRing`:
 ```
 
 ### Global offsets
-Set default spacing on `Tour` and override it per step:
+Set the gap once on `Tour`, and change it on any step:
 ```tsx
 <Tour open={open} onOpenChange={setOpen} sideOffset={16} alignOffset={0}>
   <TourPortal>
@@ -112,44 +103,44 @@ Set default spacing on `Tour` and override it per step:
 ### Tour
 | Prop | Type | Description |
 | --- | --- | --- |
-| `open` / `defaultOpen` / `onOpenChange` | `boolean` | Controlled or uncontrolled open state. |
-| `value` / `defaultValue` / `onValueChange` | `number` | Controlled or uncontrolled current step index. |
-| `onComplete` | `() => void` | Called when the last step is finished. |
-| `onSkip` | `() => void` | Called when the tour is skipped. |
-| `onEscapeKeyDown` | `(event) => void` | Called on Escape. Closes the tour unless prevented. |
-| `onPointerDownOutside` / `onInteractOutside` | `(event) => void` | Called on interaction outside the step. |
-| `onOpenAutoFocus` / `onCloseAutoFocus` | `(event) => void` | Focus management hooks. |
-| `dir` | `"ltr" \| "rtl"` | Reading direction. |
-| `sideOffset` / `alignOffset` | `number` | Default offsets for every step. |
-| `spotlightPadding` | `number` | Padding around the spotlight cutout. |
-| `autoScroll` / `scrollBehavior` / `scrollOffset` | | Scroll the target into view on each step. |
-| `dismissible` | `boolean` | Whether outside clicks and Escape close the tour. |
-| `modal` | `boolean` | Trap focus and block interaction with the page. |
-| `stepFooter` | `ReactElement` | Footer rendered in every step. |
+| `open` / `defaultOpen` / `onOpenChange` | `boolean` | Whether the tour is open. |
+| `value` / `defaultValue` / `onValueChange` | `number` | Current step index. |
+| `onComplete` | `() => void` | Runs after the last step. |
+| `onSkip` | `() => void` | Runs when the user skips. |
+| `onEscapeKeyDown` | `(event) => void` | Runs on Escape. Call `event.preventDefault()` to keep the tour open. |
+| `onPointerDownOutside` / `onInteractOutside` | `(event) => void` | Runs on a click outside the step. |
+| `onOpenAutoFocus` / `onCloseAutoFocus` | `(event) => void` | Control where focus goes on open and close. |
+| `dir` | `"ltr" \| "rtl"` | Text direction. |
+| `sideOffset` / `alignOffset` | `number` | Default gap for every step. |
+| `spotlightPadding` | `number` | Space around the highlighted element. |
+| `autoScroll` / `scrollBehavior` / `scrollOffset` | | Scroll each step's element into view. |
+| `dismissible` | `boolean` | Let outside clicks and Escape close the tour. |
+| `modal` | `boolean` | Block the rest of the page while the tour is open. |
+| `stepFooter` | `ReactElement` | Footer shown on every step. |
 
 ### TourStep
 | Prop | Type | Description |
 | --- | --- | --- |
-| `target` | `string \| RefObject<HTMLElement> \| HTMLElement` | Element to spotlight. |
-| `side` | `"top" \| "right" \| "bottom" \| "left"` | Side of the target to place the step. |
-| `align` | `"start" \| "center" \| "end"` | Alignment against the target. |
-| `sideOffset` / `alignOffset` | `number` | Overrides the tour defaults. |
-| `collisionBoundary` / `collisionPadding` / `avoidCollisions` | | Floating UI collision handling. |
-| `arrowPadding` | `number` | Padding between the arrow and the card edges. |
-| `sticky` | `"partial" \| "always"` | Keep the step attached while scrolling. |
-| `hideWhenDetached` | `boolean` | Hide the step when the target is clipped. |
-| `required` | `boolean` | User can't skip or close on this step. |
-| `forceMount` | `boolean` | Keep the step mounted when inactive. |
-| `onStepEnter` / `onStepLeave` | `() => void` | Step lifecycle callbacks. |
+| `target` | `string \| RefObject<HTMLElement> \| HTMLElement` | Element to highlight. |
+| `side` | `"top" \| "right" \| "bottom" \| "left"` | Which side of the element the card goes on. |
+| `align` | `"start" \| "center" \| "end"` | How the card lines up with the element. |
+| `sideOffset` / `alignOffset` | `number` | Gap for this step only. |
+| `collisionBoundary` / `collisionPadding` / `avoidCollisions` | | Keep the card on screen. |
+| `arrowPadding` | `number` | Space between the arrow and the card's corners. |
+| `sticky` | `"partial" \| "always"` | Keep the card next to the element while scrolling. |
+| `hideWhenDetached` | `boolean` | Hide the card when the element scrolls out of view. |
+| `required` | `boolean` | Users can't skip or close on this step. |
+| `forceMount` | `boolean` | Keep the step in the DOM when it isn't showing. |
+| `onStepEnter` / `onStepLeave` | `() => void` | Run when this step opens or closes. |
 
-`TourSpotlight` and `TourSpotlightRing` expose `data-state="open" | "closed"`. `TourStep` exposes `data-side` and `data-align`.
+For styling: `TourSpotlight` and `TourSpotlightRing` have `data-state="open" | "closed"`, and `TourStep` has `data-side` and `data-align`.
 
-## Accessibility
+## Keyboard
 | Key | Description |
 | --- | --- |
-| `Escape` | Triggers `onEscapeKeyDown`. Closes the tour unless prevented. |
-| `Tab` / `Shift+Tab` | Moves focus between focusable elements in the step. |
-| `Enter` / `Space` | Activates the focused button (next, previous, skip or close). |
+| `Escape` | Closes the tour (see `onEscapeKeyDown`). |
+| `Tab` / `Shift+Tab` | Moves between buttons in the card. |
+| `Enter` / `Space` | Presses the focused button. |
 
 ## Credits
 Ported from [Dice UI Tour](https://diceui.com/docs/components/base/tour).

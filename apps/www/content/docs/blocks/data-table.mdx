@@ -1,6 +1,6 @@
 ---
 title: Data Table
-description: Paginated data table with sorting, column filters and view options, with its state kept in TanStack Router search params.
+description: A paginated table with sorting and filters. Its state lives in the URL.
 isNew: true
 ---
 import { Callout } from 'fumadocs-ui/components/callout';
@@ -9,26 +9,19 @@ import { Step, Steps } from 'fumadocs-ui/components/steps';
 <ComponentPreview name="data-table-preview" />
 
 ## Introduction
-Data Table is built on [TanStack Table](https://tanstack.com/table/latest) and ported from [Dice UI](https://diceui.com/docs/components/base/data-table). Pagination, sorting and filters live in the URL as [TanStack Router](https://tanstack.com/router/latest) search params, so a filtered view can be shared, bookmarked and restored with the back button. All primitives come from `uilab-core`.
+Use Data Table to show a list that users can page, sort and filter. To let users **edit** cells, use [Data Grid](/docs/blocks/data-grid).
 
-Use Data Table for read-mostly, paginated lists. Use [Data Grid](/docs/blocks/data-grid) when users need to **edit** data in place.
+The page, sorting and filters are saved in the URL, so users can share or bookmark a filtered view. It's built on [TanStack Table](https://tanstack.com/table/latest).
 
-<Callout type="info" title="TanStack Router required">
-`useDataTable` reads and writes search params with `useSearch` and `useNavigate`, so the table must render inside a TanStack Router `RouterProvider`. Try the demo above: its pagination, sorting and filters are written to this page's URL.
+<Callout type="info" title="Needs TanStack Router">
+The table reads and writes the URL through [TanStack Router](https://tanstack.com/router/latest), so render it inside a `RouterProvider`. Try the demo above and watch this page's URL change.
 </Callout>
 
 ## Installation
-<Steps>
-<Step>
-Install via following command:
-<Callout type="info" title="Reminder">
-Following CLI command will install `@tanstack/react-table`, `@tanstack/react-router`, `@dnd-kit/*`, `cmdk` and `zod` to your project.
-</Callout>
 ```package-install
 npx shadcn add @uilab-core/data-table
 ```
-</Step>
-</Steps>
+This also installs `@tanstack/react-table`, `@tanstack/react-router`, `@dnd-kit/*`, `cmdk` and `zod`.
 
 ## Usage
 ```tsx
@@ -51,10 +44,10 @@ const { table } = useDataTable({
 </DataTable>
 ```
 
-The toolbar renders one filter for each column with `enableColumnFilter: true` and picks the control from `meta.variant`. It also has a reset button and the view options (column visibility). Its children are rendered at the end of the toolbar.
+The toolbar shows a filter for each column that has `enableColumnFilter: true`, plus a reset button and a menu to show or hide columns. Anything you put inside it, like the sort menu, goes at the end.
 
 ## Columns
-The column `id` is also the search param key for that column's filter.
+Each column's `id` is also its name in the URL.
 
 ```tsx
 import type { ColumnDef } from "@tanstack/react-table";
@@ -90,21 +83,21 @@ const columns = React.useMemo<ColumnDef<DataTableFeatures, Task>[]>(
 ### Column meta
 |Option|Description|
 |:-|------|
-|`label`|Name shown in the toolbar, sort menu and view options|
-|`placeholder`|Placeholder of the `text` and `number` filter inputs|
-|`variant`|Filter control: `text`, `number`, `range`, `date`, `dateRange`, `boolean`, `select` or `multiSelect`|
-|`options`|`{ label, value, count?, icon? }[]` for `select` and `multiSelect`|
+|`label`|Column name shown in the toolbar and menus|
+|`placeholder`|Placeholder for `text` and `number` filters|
+|`variant`|Type of filter: `text`, `number`, `range`, `date`, `dateRange`, `boolean`, `select` or `multiSelect`|
+|`options`|Choices for `select` and `multiSelect`: `{ label, value, count?, icon? }[]`|
 |`range`|`[min, max]` for the `range` slider|
 |`unit`|Unit shown next to `number` and `range` values|
-|`icon`|Icon component shown next to the label|
+|`icon`|Icon shown next to the label|
 
 ## Client and server mode
-In both modes, `useDataTable` keeps pagination, sorting and filters in the URL.
+|Mode|Use it when|What you pass|
+|:-|:-|:-|
+|`client`|You have all the rows already|All rows as `data`|
+|`server` (default)|Your API pages and filters the data|One page of `data`, plus the total `pageCount`|
 
-|Mode|Description|
-|:-|------|
-|`server`|Default. Pass the current page of `data` and the total `pageCount` (required). The route loader reads the search params and queries your API.|
-|`client`|Pass all rows as `data` and omit `pageCount`. The table sorts, filters and paginates them in the browser.|
+Both modes keep the state in the URL.
 
 ### Client mode
 ```tsx
@@ -119,7 +112,7 @@ const { table } = useDataTable({
 ### Server mode
 <Steps>
 <Step>
-Describe the filterable and sortable columns once, then share that config between the route and the column definitions:
+List which columns can be filtered and sorted. The route and the columns both use this list.
 ```ts title="routes/tasks/-search.ts"
 import type { DataTableColumnConfig } from "@/lib/data-table-types";
 import type { DataTableSearchOptions } from "@/lib/data-table-parsers";
@@ -141,7 +134,7 @@ export const tasksSearchOptions = {
 ```
 </Step>
 <Step>
-Validate the search params on the route and turn them into a query in the loader. Because of `loaderDeps`, the loader re-runs whenever the table changes the URL:
+In the route, check the URL and turn it into a query for your API. The loader runs again every time the table changes the URL.
 ```tsx title="routes/tasks/index.tsx"
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -166,12 +159,12 @@ function TasksPage() {
   return <TasksTable data={data} pageCount={pageCount} />;
 }
 ```
-Type your query function's input with `DataTableColumnConfigsQuery<typeof tasksColumnConfigs>`. Each filter has an `id`, `variant`, `operator` and `value` to map onto your API or database query.
+Each filter in the query has an `id`, `variant`, `operator` and `value`. Map them to your API. To type the query, use `DataTableColumnConfigsQuery<typeof tasksColumnConfigs>`.
 
-To add your own search params, spread the validator: `validateSearch: (search) => ({ ...validateDataTableSearch(tasksSearchOptions)(search), tab: search.tab as string | undefined })`.
+Need your own URL params too? Spread the validator: `validateSearch: (search) => ({ ...validateDataTableSearch(tasksSearchOptions)(search), tab: search.tab as string | undefined })`.
 </Step>
 <Step>
-Spread `getColumnOptions` into each column so filtering and sorting match the config. Use the same defaults in `initialState`:
+Spread `getColumnOptions` into each column, and pass the same defaults to `initialState`:
 ```tsx
 import { getColumnOptions } from "@/lib/data-table-parsers";
 
@@ -195,12 +188,12 @@ const { table } = useDataTable({
 </Step>
 </Steps>
 
-<Callout type="warn" title="Keep defaults in sync">
-Search params that equal their default are left out of the URL. `defaultSorting` and `defaultPerPage` in the route options must match the hook's `initialState`. Otherwise the loader and the table disagree whenever the URL omits them.
+<Callout type="warn" title="Use the same defaults in both places">
+Default values are left out of the URL. If `defaultSorting` and `defaultPerPage` differ from the hook's `initialState`, the loader and the table will show different data.
 </Callout>
 
 ## URL format
-Each filterable column has its own search param, keyed by column id. The value is the operator followed by the filter value. When a filter uses the column's default operator, the operator is left out. Several filters on the same column are stored as an array.
+Each filter is one URL param named after the column. The value is `operator.value`. The operator is left out when it's the default.
 
 ```txt
 ?title=report                     # text, default operator (contains)
@@ -215,24 +208,24 @@ Each filterable column has its own search param, keyed by column id. The value i
 
 ## API reference
 ### useDataTable
-Accepts every TanStack Table option except `state`, `features` and the `manual*` flags, plus:
+Takes the usual TanStack Table options (except `state`, `features` and `manual*`), plus:
 
 |Option|Default|Description|
 |:-|:-|------|
-|`mode`|`"server"`|`"server"` or `"client"`, see above|
-|`pageCount`|-|Total page count, required in server mode|
-|`queryKeys`|-|Rename the `page`, `perPage`, `sort` and `joinOperator` search params|
-|`history`|`"replace"`|Replace the current history entry or push a new one|
-|`debounceMs`|`300`|Delay before filter changes are written to the URL|
-|`clearOnDefault`|`true`|Leave search params out of the URL when they equal their default|
-|`scroll`|`false`|Scroll to the top when the search params change|
+|`mode`|`"server"`|`"server"` or `"client"`|
+|`pageCount`|-|Total pages. Required in server mode|
+|`queryKeys`|-|Rename the `page`, `perPage`, `sort` and `joinOperator` URL params|
+|`history`|`"replace"`|`"push"` adds a back-button entry for each change|
+|`debounceMs`|`300`|Wait this long before writing filters to the URL|
+|`clearOnDefault`|`true`|Leave default values out of the URL|
+|`scroll`|`false`|Scroll to the top when the URL changes|
 
 ### DataTable
 |Prop|Description|
 |:-|------|
 |`table`|Table instance from `useDataTable`|
-|`actionBar`|Rendered under the table while any visible row is selected|
-|`children`|Rendered above the table, usually `DataTableToolbar`|
+|`actionBar`|Shown under the table while rows are selected|
+|`children`|Shown above the table, usually `DataTableToolbar`|
 
 ### DataTablePagination
-`DataTable` renders it for you. When you use it on its own, it accepts `pageSizeOptions` (default `[10, 20, 30, 40, 50]`).
+`DataTable` already includes it. If you use it on its own, set `pageSizeOptions` (default `[10, 20, 30, 40, 50]`).

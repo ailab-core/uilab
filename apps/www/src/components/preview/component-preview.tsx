@@ -1,4 +1,4 @@
-import * as React from "react";
+import type * as React from "react";
 
 import { getDemo } from "@/demos";
 import { cn } from "@/lib/cn";
@@ -29,10 +29,15 @@ export function ComponentPreview({
 
   if (!demo) {
     return (
-      <div className={cn("my-4 rounded-md border border-red-200 bg-red-50 p-4", className)}>
+      <div
+        className={cn(
+          "my-4 rounded-md border border-red-200 bg-red-50 p-4",
+          className,
+        )}
+      >
         <p className="text-sm text-red-600">
-          Component demo &quot;{name}&quot; not found. Make sure the demo is registered in the demos
-          index.
+          Component demo &quot;{name}&quot; not found. Make sure the demo is
+          registered in the demos index.
         </p>
       </div>
     );
@@ -52,7 +57,9 @@ export function ComponentPreview({
       {...props}
     >
       <Component />
-      {!hideCode && !!demo.file && <ComponentSource language="tsx" name={name} title={name} />}
+      {!hideCode && !!demo.file && (
+        <ComponentSource language="tsx" name={name} title={name} />
+      )}
     </ComponentPreviewContainer>
   );
 }

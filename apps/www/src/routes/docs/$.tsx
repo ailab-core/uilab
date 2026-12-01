@@ -1,14 +1,16 @@
 import browserCollections from "fumadocs-mdx:collections/browser";
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { usePathname } from "fumadocs-core/framework";
 import { useFumadocsLoader } from "fumadocs-core/source/client";
-import { DocsLayout } from "fumadocs-ui/layouts/docs";
+import { DocsLayout } from "fumadocs-ui/layouts/spacious";
 import {
   DocsBody,
   DocsDescription,
   DocsPage,
   DocsTitle,
-} from "fumadocs-ui/layouts/docs/page";
+} from "fumadocs-ui/layouts/spacious/page";
+import { Fragment } from "react";
 import { LLMCopyButton, ViewOptions } from "@/components/ai/page-actions";
 import { getMDXComponents } from "@/components/mdx";
 import { baseOptions } from "@/lib/layout.shared";
@@ -16,6 +18,7 @@ import {
   getPageImage,
   getPageMarkdownUrl,
   gitConfig,
+  shadcnComponentsUrl,
   siteUrl,
 } from "@/lib/shared";
 import { getPageTreeWithBadges, source } from "@/lib/source";
@@ -24,12 +27,13 @@ export const Route = createFileRoute("/docs/$")({
   component: Page,
   loader: async ({ params }) => {
     const slugs = params._splat?.split("/").filter(Boolean) ?? [];
+    const componentRedirect = getComponentRedirect(slugs);
+    if (componentRedirect)
+      throw redirect({ href: componentRedirect, statusCode: 301 });
     const data = await serverLoader({ data: slugs });
     await clientLoader.preload(data.path);
     return data;
   },
-  // Docs content only changes on deploy. Without this, search param updates
-  // (e.g. the data table demo writing its state to the URL) would refetch the page.
   staleTime: Number.POSITIVE_INFINITY,
   head: ({ loaderData }) => {
     if (!loaderData) return {};
@@ -48,6 +52,16 @@ export const Route = createFileRoute("/docs/$")({
     };
   },
 });
+
+/**
+ * Component pages were removed in favor of the shadcn docs. Send old
+ * `/docs/components/<name>` links to the matching shadcn Base UI page.
+ */
+function getComponentRedirect(slugs: string[]) {
+  if (slugs.length !== 2 || slugs[0] !== "components") return;
+  if (slugs[1] === "data-list") return "/docs/components#data-list";
+  return `${shadcnComponentsUrl}/${slugs[1]}`;
+}
 
 const serverLoader = createServerFn({ method: "GET" })
   .validator((slugs: string[]) => slugs)
@@ -72,7 +86,12 @@ const clientLoader = browserCollections.docs.createClientLoader({
     { markdownUrl, path }: { markdownUrl: string; path: string },
   ) {
     return (
-      <DocsPage toc={toc} full={frontmatter.full}>
+      <DocsPage
+        toc={toc}
+        full={frontmatter.full}
+        tableOfContent={{ style: "normal" }}
+        tableOfContentPopover={{ style: "normal" }}
+      >
         <DocsTitle>{frontmatter.title}</DocsTitle>
         <DocsDescription className="mb-0">
           {frontmatter.description}
@@ -97,9 +116,17 @@ function Page() {
     Route.useLoaderData(),
   );
 
+  // Spacious `DocsPage` keys its <main> on the pathname but keeps the TOC
+  // provider mounted. The pathname updates a render after the new page's
+  // content, so <main> remounts and the TOC observer is left watching detached
+  // headings. Remounting the whole page on the same key keeps them in sync.
+  const pathname = usePathname();
+
   return (
     <DocsLayout {...baseOptions()} tree={pageTree}>
-      {clientLoader.useContent(path, { markdownUrl, path })}
+      <Fragment key={pathname}>
+        {clientLoader.useContent(path, { markdownUrl, path })}
+      </Fragment>
     </DocsLayout>
   );
 }

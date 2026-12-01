@@ -1,5 +1,5 @@
-import * as React from "react";
 import { LoaderCircleIcon } from "lucide-react";
+import * as React from "react";
 import { useFormContext } from "react-hook-form";
 import {
   Button,
@@ -103,7 +103,7 @@ export function FormDialog({
     }
   };
 
-  React.useEffect(() => propSetOpen && propSetOpen(open), [propSetOpen, open]);
+  React.useEffect(() => propSetOpen?.(open), [propSetOpen, open]);
   React.useEffect(() => setOpen(propOpen), [propOpen]);
 
   return (

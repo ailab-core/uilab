@@ -1,6 +1,7 @@
 export const appName = "UILab";
 export const siteUrl = "https://ui.ailab.mn";
 export const docsRoute = "/docs";
+export const shadcnComponentsUrl = "https://ui.shadcn.com/docs/components/base";
 
 export const gitConfig = {
   user: "ailab-core",

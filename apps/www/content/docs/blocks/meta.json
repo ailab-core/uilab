@@ -1,0 +1,17 @@
+{
+  "title": "Blocks",
+  "pages": [
+    "---Data---",
+    "data-table",
+    "data-grid",
+    "---Dialogs and feedback---",
+    "confirmation",
+    "sonner",
+    "---Guidance and layout---",
+    "tour",
+    "layout",
+    "---Forms---",
+    "form-fields",
+    "date-picker"
+  ]
+}

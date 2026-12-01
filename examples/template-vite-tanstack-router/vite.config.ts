@@ -23,14 +23,19 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            return id.toString().split('node_modules/')[1].split('/')[0].toString();
-          }
-        }
-      }
-    }
-  }
+        codeSplitting: {
+          groups: [
+            {
+              // one chunk per npm package
+              debugName: "vendor",
+              test: /node_modules/,
+              name: (id) => id.split("node_modules/").pop()!.split("/")[0],
+            },
+          ],
+        },
+      },
+    },
+  },
 })

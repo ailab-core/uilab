@@ -47,16 +47,17 @@ In `apps/www`: `pnpm types:check` runs `fumadocs-mdx && tsc --noEmit`. `postinst
 - `TEST_SUMMARY.md` describes a component test suite that is not currently in the repo. There are currently no test files (`passWithNoTests` is on).
 
 ### Docs site (apps/www)
-- MDX pages live in `content/docs/{components,blocks}/*.mdx`. Sidebar order is set by `meta.json`, and the frontmatter schema (it adds `isNew`) is in `source.config.ts`.
-- Live examples use `<ComponentPreview name="..." />`. The name is looked up through `src/demos/index.tsx` → `getDemo()`, which merges `src/demos/components/index.ts` and `src/demos/blocks/index.tsx`.
+- MDX pages live in `content/docs/` (overview pages plus `blocks/*.mdx`). Sidebar order is set by `meta.json`, and the frontmatter schema (it adds `isNew`) is in `source.config.ts`.
+- There are no per-component pages: `content/docs/components.mdx` links each `uilab-core` component to its shadcn Base UI page (`https://ui.shadcn.com/docs/components/base/<name>`), and the `/docs/$` loader 301-redirects old `/docs/components/<name>` URLs there. When a component is added to core, add its link to that page. `data-list` has no shadcn equivalent and is documented inline.
+- Live examples use `<ComponentPreview name="..." />`. The name is looked up through `src/demos/index.tsx` → `getDemo()`, which reads `src/demos/blocks/index.tsx`.
 - To add a demo:
-  1. Create the file at `src/demos/components/<comp>/<variant>.tsx`. It imports from `"uilab-core"`.
+  1. Create the file at `src/demos/blocks/<block>/<variant>.tsx`.
   2. Register it in that folder's `index.tsx` as a `DemoItem { component, file }`.
   3. Add the folder's map to the aggregator index. The `file` path is relative to `src/demos/`; `ComponentSource` bundles that file as raw text to show the code.
 - App code lives in `src/` (`tanstackStart({ srcDirectory: "src" })`): file routes in `src/routes/` (route tree generated into `src/routeTree.gen.ts`), router in `src/router.tsx`, plus `components/`, `demos/`, `lib/`, `hooks/` and `styles/`. `content/`, `registry/`, `registry.json` and `public/` stay at the package root. `@/*` maps to `src/*`, except `@/registry/*`, which maps to `registry/*`. There is no Next.js and no `"use client"` in www. `src/routes/docs/$.tsx` resolves the page in a server function and renders MDX on the client through `fumadocs-mdx:collections/browser`.
 - Server routes `llms.txt`, `llms-full.txt`, `docs/{$}.mdx` (and `docs.mdx` for the index) serve the docs as plain markdown for LLMs; `api/search` and `og/docs/$` serve search and OG images.
 - `ComponentSource` loads demo files with `import.meta.glob(..., { query: "?raw" })` and highlights them with `fumadocs-core/highlight` (JS regex engine; `shiki/wasm` is aliased to a stub in `vite.config.ts`).
-- Linting and formatting in www use **Biome** (`biome.json`), not ESLint or Prettier.
+- Linting and formatting in www use **Biome** (`biome.json`), not ESLint or Prettier. Some a11y/hooks rules are relaxed for `registry/**` and `src/demos/**`, because that code is ported from upstream (shadcn, Dice UI).
 
 ### shadcn registry (blocks)
 - `apps/www/registry.json` defines the registry items. Their source lives in `apps/www/registry/base/{components,ui,hooks}`. Registry blocks compose primitives imported from `uilab-core` instead of copying them.

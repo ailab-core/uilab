@@ -13,7 +13,7 @@ export default function ProvidersWrapper() {
       disableTransitionOnChange
     >
       <I18nProvider>
-        <TooltipProvider delayDuration={0}>
+        <TooltipProvider>
           <ToasterProvider richColors />
           <TanstackProvider />
         </TooltipProvider>

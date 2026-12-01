@@ -22,10 +22,10 @@ export default function ToggleTheme() {
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
-        <Button onClick={handleClick} variant="ghost" size="icon">
-          {renderIcon()}
-        </Button>
+      <TooltipTrigger
+        render={<Button onClick={handleClick} variant="ghost" size="icon" />}
+      >
+        {renderIcon()}
       </TooltipTrigger>
       <TooltipContent>{"Theme"}</TooltipContent>
     </Tooltip>

@@ -1,11 +1,12 @@
-import type { ColumnDef } from "@tanstack/react-table";
 import {
-  CalendarIcon,
-  CircleDashedIcon,
-  ClockIcon,
-  SignalIcon,
-  TextIcon,
-} from "lucide-react";
+  Calendar03Icon,
+  Clock01Icon,
+  DashedLineCircleIcon,
+  SignalIcon as SignalIconData,
+  TextIcon as TextIconData,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import type { ColumnDef } from "@tanstack/react-table";
 import * as React from "react";
 import { Badge } from "uilab-core";
 import { DataTable } from "@/registry/base/components/data-table/data-table";
@@ -16,6 +17,23 @@ import { DataTableToolbar } from "@/registry/base/components/data-table/data-tab
 import { useDataTable } from "@/registry/base/hooks/use-data-table";
 import type { DataTableFeatures } from "@/registry/base/lib/data-table-features";
 import { TASKS, type Task } from "./data";
+
+// The data table expects icon components, so wrap the Hugeicons icon data.
+function toIcon(icon: IconSvgElement) {
+  return ({ strokeWidth, ...props }: React.ComponentProps<"svg">) => (
+    <HugeiconsIcon
+      icon={icon}
+      strokeWidth={strokeWidth === undefined ? undefined : Number(strokeWidth)}
+      {...props}
+    />
+  );
+}
+
+const TextIcon = toIcon(TextIconData);
+const CircleDashedIcon = toIcon(DashedLineCircleIcon);
+const SignalIcon = toIcon(SignalIconData);
+const ClockIcon = toIcon(Clock01Icon);
+const CalendarIcon = toIcon(Calendar03Icon);
 
 export function DataTablePreview() {
   const columns = React.useMemo<ColumnDef<DataTableFeatures, Task>[]>(

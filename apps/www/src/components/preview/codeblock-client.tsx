@@ -1,11 +1,13 @@
+import {
+  ArrowDownToLineIcon,
+  ArrowUpToLineIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import type { CodeBlockProps } from "fumadocs-ui/components/codeblock";
-import { CodeBlock as FumadocsCodeBlock, } from "fumadocs-ui/components/codeblock";
-
-import { Button } from "uilab-core";
+import { CodeBlock as FumadocsCodeBlock } from "fumadocs-ui/components/codeblock";
 import * as React from "react";
-
+import { Button } from "uilab-core";
 import { cn } from "@/lib/cn";
-import { ArrowDownToLineIcon, ArrowUpToLineIcon } from "lucide-react";
 
 export function CodeBlock({
   children,
@@ -72,7 +74,9 @@ export function CodeBlock({
         type="button"
         onClick={() => setIsCollapsed(!isCollapsed)}
       >
-        {isCollapsed ? <ArrowDownToLineIcon /> : <ArrowUpToLineIcon />}
+        <HugeiconsIcon
+          icon={isCollapsed ? ArrowDownToLineIcon : ArrowUpToLineIcon}
+        />
         {isCollapsed ? "Expand code" : "Collapse code"}
       </Button>
     </div>

@@ -1,5 +1,5 @@
-import { Button } from "uilab-core"
-import { toast } from "sonner"
+import { toast } from "sonner";
+import { Button } from "uilab-core";
 
 export function SonnerPositionExample() {
   return (
@@ -53,5 +53,5 @@ export function SonnerPositionExample() {
         Bottom Right
       </Button>
     </div>
-  )
+  );
 }

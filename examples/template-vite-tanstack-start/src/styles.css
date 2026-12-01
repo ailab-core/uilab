@@ -1,9 +1,9 @@
-@import url("https://fonts.googleapis.com/css3?family=Chiron+GoRound+TC:wght@200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@200..900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@100..900&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "uilab-core/styles";
-@import "uilab-core/theme";
+@import "uilab-core/styles.css";
+@import "uilab-core/default.css";
 
 /* Make sure to add this too for themes */
 @custom-variant dark (&:is(.dark *));

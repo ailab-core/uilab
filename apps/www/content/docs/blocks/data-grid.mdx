@@ -1,6 +1,6 @@
 ---
 title: Data Grid
-description: High-performance editable data grid with virtualization, spreadsheet-like keyboard navigation and cell editing.
+description: An editable, spreadsheet-like grid that stays fast with thousands of rows.
 isNew: true
 ---
 import { Callout } from "fumadocs-ui/components/callout";
@@ -9,27 +9,24 @@ import { Step, Steps } from "fumadocs-ui/components/steps";
 <ComponentPreview name="data-grid-preview" />
 
 ## Introduction
-Data Grid is a spreadsheet-like grid built on [TanStack Table](https://tanstack.com/table/latest) and [TanStack Virtual](https://tanstack.com/virtual/latest). Rows and columns are virtualized, so 10,000+ rows stay smooth. All primitives (popover, select, command, calendar…) come from `uilab-core`.
+Use Data Grid when users need to **edit** data like in a spreadsheet. To just show and filter a list, use [Data Table](/docs/blocks/data-table).
 
-Use [Data Table](/docs/blocks/data-table) for read-mostly, paginated lists. Use Data Grid when users need to **edit** data in place.
+Only the visible rows and columns are rendered, so 10,000+ rows stay smooth. It's built on [TanStack Table](https://tanstack.com/table/latest) and [TanStack Virtual](https://tanstack.com/virtual/latest).
 
 ## Installation
 <Steps>
 <Step>
-Install via following command:
-<Callout type="info" title="Reminder">
-Following CLI command will install `@tanstack/react-table`, `@tanstack/react-virtual`, `@dnd-kit/*`, `cmdk` and `sonner` to your project.
-</Callout>
+Add the block. It also installs `@tanstack/react-table`, `@tanstack/react-virtual`, `@dnd-kit/*`, `cmdk` and `sonner`.
 ```package-install
 npx shadcn add @uilab-core/data-grid
 ```
 </Step>
 <Step>
-Make sure the `Toaster` from [Sonner](/docs/blocks/sonner) is mounted. The grid uses it for copy/paste and validation feedback.
+Render the [Sonner](/docs/blocks/sonner) `Toaster` in your app. The grid uses it to show copy, paste and error messages.
 </Step>
 </Steps>
 
-The block installs the following files:
+It adds these files:
 ```
 components/data-grid/   # grid, cells, header, menus, skeleton...
 hooks/                  # use-data-grid, use-data-grid-undo-redo, ...
@@ -39,8 +36,6 @@ components/ui/          # faceted, sortable
 
 ## Usage
 ```tsx
-"use client"
-
 import * as React from "react"
 import type { ColumnDef } from "@tanstack/react-table"
 import { DataGrid } from "@/components/data-grid/data-grid"
@@ -85,20 +80,20 @@ export function PeopleGrid({ initialData }: { initialData: Person[] }) {
 ```
 
 <Callout type="info" title="Performance">
-Define `columns` outside the component (or memoize them). A new columns array on every render forces the whole grid to rebuild.
+Define `columns` outside the component or wrap them in `useMemo`. New columns on every render rebuild the whole grid.
 </Callout>
 
 ## Examples
 ### Read only
-Pass `readOnly` to disable every edit, paste and delete action. `stretchColumns` makes columns fill the available width.
+`readOnly` turns off editing. `stretchColumns` makes the columns fill the width.
 <ComponentPreview name="data-grid-read-only" />
 
 ### Loading
-Render `DataGridSkeleton` while data is loading, e.g. as a `Suspense` fallback.
+Show `DataGridSkeleton` while the data loads, for example as a `Suspense` fallback.
 <ComponentPreview name="data-grid-skeleton" />
 
 ### Toolbar
-Filter, sort, row height and column visibility menus all take the `table` instance.
+Each menu takes the `table`:
 ```tsx
 <div role="toolbar" aria-orientation="horizontal" className="flex items-center gap-2 self-end">
   <DataGridFilterMenu table={table} />
@@ -108,7 +103,7 @@ Filter, sort, row height and column visibility menus all take the `table` instan
 </div>
 ```
 
-Filtering only works on columns that have a `filterFn`. Set `meta.label` to control the name shown in the menus.
+Only columns with a `filterFn` can be filtered. `meta.label` sets the name shown in the menus.
 ```tsx
 import { getFilterFn } from "@/lib/data-grid-filters"
 
@@ -136,7 +131,7 @@ const columns = [
 ```
 
 ### Adding and deleting rows
-`onRowAdd` can return the cell to focus after the row is created. `onRowsAdd` is used by paste when it needs to grow the grid. This is faster than adding rows one at a time.
+`onRowAdd` adds one row and can return the cell to focus. `onRowsAdd` adds many rows at once when a paste needs more room.
 ```tsx
 const { table, ...dataGridProps } = useDataGrid({
   data,
@@ -172,7 +167,7 @@ useDataGrid({
 ```
 
 ### Undo / redo
-`useDataGridUndoRedo` keeps the history, and you report each change to it. The preview source at the top of this page has a full example.
+`useDataGridUndoRedo` keeps the history. Call its `track*` functions when data changes. The demo source at the top shows a full example.
 ```tsx
 import { useDataGridUndoRedo } from "@/hooks/use-data-grid-undo-redo"
 
@@ -195,7 +190,7 @@ useDataGrid({
 ```
 
 ### RTL
-Wrap the grid in Base UI's `DirectionProvider`.
+For right-to-left languages, wrap the grid in Base UI's `DirectionProvider`.
 ```tsx
 import { DirectionProvider } from "@base-ui/react/direction-provider"
 
@@ -205,19 +200,19 @@ import { DirectionProvider } from "@base-ui/react/direction-provider"
 ```
 
 ## Cell variants
-Set the variant with `meta.cell.variant` on the column.
+A column's `meta.cell.variant` sets how its cells look and edit.
 
 |Variant|Options|Description|
 |:-|:-|:-|
-|`short-text`|-|Single-line inline text|
-|`long-text`|-|Multi-line text edited in a popover|
-|`number`|`min`, `max`, `step`|Numeric input|
-|`url`|-|Validated, clickable link|
-|`checkbox`|-|Boolean value|
-|`select`|`options: { label, value }[]`|Single choice|
-|`multi-select`|`options: { label, value }[]`|Multiple choices rendered as badges|
-|`date`|-|Date picker using `Calendar`|
-|`file`|`maxFileSize`, `maxFiles`, `accept`, `multiple`|File upload, requires `onFilesUpload` and `onFilesDelete`|
+|`short-text`|-|One line of text|
+|`long-text`|-|Longer text, edited in a popover|
+|`number`|`min`, `max`, `step`|Number|
+|`url`|-|Clickable link|
+|`checkbox`|-|Yes / no|
+|`select`|`options: { label, value }[]`|Pick one|
+|`multi-select`|`options: { label, value }[]`|Pick several, shown as badges|
+|`date`|-|Date picker|
+|`file`|`maxFileSize`, `maxFiles`, `accept`, `multiple`|File upload. Needs `onFilesUpload` and `onFilesDelete`|
 
 ```tsx
 useDataGrid({
@@ -234,7 +229,7 @@ useDataGrid({
 ```
 
 ### Custom variants
-A cell variant receives `DataGridCellProps` and wraps its content in `DataGridCellWrapper`. The wrapper handles focus, selection, search highlighting and keyboard events.
+Write a component that takes `DataGridCellProps` and wraps its content in `DataGridCellWrapper`. The wrapper handles focus, selection and the keyboard for you.
 ```tsx
 import { DataGridCellWrapper } from "@/components/data-grid/data-grid-cell-wrapper"
 import type { DataGridCellProps } from "@/lib/data-grid-types"
@@ -248,24 +243,24 @@ export function RatingCell<TData>(props: DataGridCellProps<TData>) {
 
 ## API
 ### useDataGrid
-Accepts all TanStack Table options, plus the following:
+Takes the usual TanStack Table options, plus:
 
 |Prop|Type|Description|
 |:-|:-|:-|
-|`onDataChange`|`(data: TData[]) => void`|Called after any cell edit, paste or clear|
-|`onRowAdd`|`() => Partial<CellPosition> \| null`|Enables adding rows (`Shift + Enter`, footer button). Return the cell to focus|
-|`onRowsAdd`|`(count: number) => void`|Bulk add used by paste|
-|`onRowsDelete`|`(rows: TData[], rowIds: string[]) => void`|Enables deleting rows|
-|`onPaste`|`(updates: CellUpdate[]) => void`|Intercept pasted updates|
+|`onDataChange`|`(data: TData[]) => void`|Runs after any edit, paste or clear|
+|`onRowAdd`|`() => Partial<CellPosition> \| null`|Lets users add rows. Return the cell to focus|
+|`onRowsAdd`|`(count: number) => void`|Adds many rows at once, for paste|
+|`onRowsDelete`|`(rows: TData[], rowIds: string[]) => void`|Lets users delete rows|
+|`onPaste`|`(updates: CellUpdate[]) => void`|Change or block pasted data|
 |`onFilesUpload` / `onFilesDelete`|`(params) => Promise`|Required for `file` cells|
-|`enableSearch`|`boolean`|Ctrl/Cmd + F search|
-|`enablePaste`|`boolean`|Clipboard paste|
-|`readOnly`|`boolean`|Disable editing|
+|`enableSearch`|`boolean`|Turn on search (Ctrl/Cmd + F)|
+|`enablePaste`|`boolean`|Turn on paste|
+|`readOnly`|`boolean`|Turn off editing|
 |`autoFocus`|`boolean \| Partial<CellPosition>`|Focus a cell on mount|
-|`overscan`|`number`|Rows rendered outside the viewport|
+|`overscan`|`number`|Extra rows rendered off screen|
 
 ### DataGrid
-Takes everything returned by `useDataGrid`, plus:
+Takes what `useDataGrid` returns, plus:
 
 |Prop|Type|Default|
 |:-|:-|:-|
@@ -273,7 +268,7 @@ Takes everything returned by `useDataGrid`, plus:
 |`stretchColumns`|`boolean`|`false`|
 
 ## Keyboard shortcuts
-Press `Ctrl/Cmd + /` inside the grid to see every shortcut.
+Press `Ctrl/Cmd + /` in the grid to see them all.
 
 |Keys|Action|
 |:-|:-|
@@ -294,4 +289,4 @@ Press `Ctrl/Cmd + /` inside the grid to see every shortcut.
 |`Ctrl/Cmd + Shift + F` / `S`|Open filter / sort menu|
 
 ## Credits
-Ported from [Dice UI Data Grid](https://diceui.com/docs/components/base/data-grid) and adapted to use `uilab-core` primitives.
+Ported from [Dice UI Data Grid](https://diceui.com/docs/components/base/data-grid).

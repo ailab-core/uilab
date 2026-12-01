@@ -1,18 +1,11 @@
-import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { BookOpenTextIcon } from 'lucide-react';
+import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
+import { UILabLogo } from "@/components/uilab-logo";
 
 export function baseOptions(): BaseLayoutProps {
   return {
     nav: {
-      title: 'UILab',
+      title: <UILabLogo className="h-5 w-auto" />,
     },
-    githubUrl: 'https://github.com/ailab-core/uilab',
-    links: [
-      {
-        text: 'Documentation',
-        url: '/docs',
-        icon: <BookOpenTextIcon />
-      },
-    ]
+    githubUrl: "https://github.com/ailab-core/uilab",
   };
 }

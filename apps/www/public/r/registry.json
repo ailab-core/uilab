@@ -10,12 +10,8 @@
         "lucide-react",
         "uilab-core"
       ],
-      "devDependencies": [
-        "tw-animate-css"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "devDependencies": ["tw-animate-css"],
+      "registryDependencies": ["utils"],
       "files": [],
       "cssVars": {}
     },
@@ -27,12 +23,8 @@
         "lucide-react",
         "uilab-core"
       ],
-      "devDependencies": [
-        "tw-animate-css"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
+      "devDependencies": ["tw-animate-css"],
+      "registryDependencies": ["utils"],
       "files": [],
       "cssVars": {}
     },
@@ -58,10 +50,7 @@
       "name": "confirmation",
       "title": "Confirmation",
       "type": "registry:component",
-      "dependencies": [
-        "lucide-react",
-        "uilab-core"
-      ],
+      "dependencies": ["lucide-react", "uilab-core"],
       "files": [
         {
           "path": "registry/base/components/confirmation.tsx",
@@ -192,14 +181,8 @@
       "name": "form-dialog",
       "title": "Form dialog",
       "type": "registry:component",
-      "dependencies": [
-        "react-hook-form",
-        "lucide-react",
-        "uilab-core"
-      ],
-      "registryDependencies": [
-        "https://ui.ailab.mn/r/confirmation.json"
-      ],
+      "dependencies": ["react-hook-form", "lucide-react", "uilab-core"],
+      "registryDependencies": ["https://ui.ailab.mn/r/confirmation.json"],
       "files": [
         {
           "path": "registry/base/components/form-dialog.tsx",
@@ -212,14 +195,8 @@
       "name": "form-sheet",
       "title": "Form dialog",
       "type": "registry:component",
-      "dependencies": [
-        "react-hook-form",
-        "lucide-react",
-        "uilab-core"
-      ],
-      "registryDependencies": [
-        "https://ui.ailab.mn/r/confirmation.json"
-      ],
+      "dependencies": ["react-hook-form", "lucide-react", "uilab-core"],
+      "registryDependencies": ["https://ui.ailab.mn/r/confirmation.json"],
       "files": [
         {
           "path": "registry/base/components/form-sheet.tsx",
@@ -232,11 +209,7 @@
       "name": "sonner",
       "title": "Sonner",
       "type": "registry:component",
-      "dependencies": [
-        "uilab-core",
-        "lucide-react",
-        "next-themes"
-      ],
+      "dependencies": ["uilab-core", "lucide-react", "next-themes"],
       "files": [
         {
           "path": "registry/base/components/sonner.tsx",
@@ -413,9 +386,7 @@
       "name": "hooks",
       "type": "registry:hook",
       "title": "Hooks",
-      "dependencies": [
-        "@tanstack/react-router"
-      ],
+      "dependencies": ["@tanstack/react-router"],
       "files": [
         {
           "path": "registry/base/hooks/use-filters.tsx",

@@ -2,8 +2,9 @@
 @import "tw-animate-css";
 @import "uilab-core/styles.css";
 @import "uilab-core/default.css";
-@import "fumadocs-ui/css/solar.css";
+@import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
+@import "fumadocs-ui/css/generated/spacious.css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));

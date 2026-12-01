@@ -1,39 +1,31 @@
 ---
 title: Sonner
-description: An opinionated toast component for React.
+description: Toast notifications for success, errors and progress.
 ---
 import { Step, Steps } from 'fumadocs-ui/components/steps';
-import { Callout } from 'fumadocs-ui/components/callout';
 
 <ComponentPreview name="sonner-preview" />
 
 ## Installation
 <Steps>
 <Step>
-Install via following command:
-<Callout type='info' title="Reminder">
-Following CLI command will install `next-themes` and `sonner` libraries to your project.
-</Callout>
+Add the block. It also installs `sonner` and `next-themes`.
 ```package-install
 npx shadcn add @uilab-core/sonner
 ```
-
 </Step>
 <Step>
-Add the Toaster component
-```tsx title='app/layout.tsx'
-import { Toaster } from "uilab-core"
+Render the `Toaster` once, in your root layout:
+```tsx title="src/routes/__root.tsx"
+import { Toaster } from "@/components/sonner";
 
-export default function RootLayout({ children }) {
+function RootComponent() {
   return (
-    <html lang="en">
-      <head />
-      <body>
-        <Toaster />
-        <main>{children}</main>
-      </body>
-    </html>
-  )
+    <>
+      <Outlet />
+      <Toaster />
+    </>
+  );
 }
 ```
 </Step>
@@ -41,17 +33,18 @@ export default function RootLayout({ children }) {
 
 ## Usage
 ```tsx
-import { toast } from "sonner"
-```
-```tsx
-toast("Event has been created.")
+import { toast } from "sonner";
+
+toast("Event has been created.");
 ```
 
 ## Examples
 ### Types
 <ComponentPreview name="sonner-types" />
+
 ### Description
 <ComponentPreview name="sonner-description" />
+
 ### Position
-Use the `position` prop to change the position of the toast.
+Set `position` to choose where toasts appear.
 <ComponentPreview name="sonner-position" />

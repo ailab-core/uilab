@@ -1,13 +1,13 @@
 import * as React from "react";
 import {
   AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogCancel,
-  AlertDialogAction,
 } from "uilab-core";
 
 export type ContextType = {
@@ -18,7 +18,7 @@ export type ContextType = {
 export type ConfirmationOptions = {
   title: string;
   description: string;
-  variant?: "default" | "destructive"
+  variant?: "default" | "destructive";
   confirmText?: string;
   cancelText?: string;
   onConfirm?: () => void;
@@ -77,13 +77,18 @@ export function ConfirmationProvider({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{dialogOptions.title}</AlertDialogTitle>
-            <AlertDialogDescription>{dialogOptions.description}</AlertDialogDescription>
+            <AlertDialogDescription>
+              {dialogOptions.description}
+            </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel variant="outline" onClick={handleCancel}>
               {dialogOptions.cancelText || "Cancel"}
             </AlertDialogCancel>
-            <AlertDialogAction variant={dialogOptions.variant} onClick={handleConfirm}>
+            <AlertDialogAction
+              variant={dialogOptions.variant}
+              onClick={handleConfirm}
+            >
               {dialogOptions.confirmText || "Confirm"}
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -1,13 +1,44 @@
 import { docs } from "fumadocs-mdx:collections/server";
+import {
+  BookOpenCheckIcon,
+  ComponentIcon,
+  File01Icon,
+  Note01Icon,
+  PaintBoardIcon,
+  PuzzleIcon,
+  SparklesIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import type * as PageTree from "fumadocs-core/page-tree";
 import { type InferPageType, loader } from "fumadocs-core/source";
-import { lucideIconsPlugin } from "fumadocs-core/source/lucide-icons";
 import * as React from "react";
+
+/**
+ * Icons that pages can name in their `icon` frontmatter. Listed explicitly
+ * so only these end up in the bundle; add an entry to use a new one.
+ */
+const icons: Record<string, IconSvgElement> = {
+  BookOpenCheckIcon,
+  ComponentIcon,
+  File01Icon,
+  Note01Icon,
+  PaintBoardIcon,
+  PuzzleIcon,
+  SparklesIcon,
+};
 
 export const source = loader({
   baseUrl: "/docs",
   source: docs.toFumadocsSource(),
-  plugins: [lucideIconsPlugin()],
+  icon(name) {
+    if (!name) return;
+    const icon = icons[name];
+    if (!icon) {
+      console.warn(`[source] Unknown icon: ${name}`);
+      return;
+    }
+    return React.createElement(HugeiconsIcon, { icon });
+  },
 });
 
 function withNewBadge(node: PageTree.Node): PageTree.Node {

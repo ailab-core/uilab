@@ -17,33 +17,30 @@ function App() {
       <p>
         Edit <code className="rounded py-1 px-2 bg-muted text-muted-foreground">src/routes/index.tsx</code> and save to reload.
       </p>
-      <div className="space-x-4">
-        <Button asChild>
-          <a
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
+      <div className="flex flex-wrap justify-center gap-4">
+        <Button
+          nativeButton={false}
+          render={
+            <a href="https://react.dev" target="_blank" rel="noopener noreferrer" />
+          }
+        >
+          Learn React
         </Button>
-        <Button asChild>
-          <a
-            href="https://tanstack.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn TanStack
-          </a>
+        <Button
+          nativeButton={false}
+          render={
+            <a href="https://tanstack.com" target="_blank" rel="noopener noreferrer" />
+          }
+        >
+          Learn TanStack
         </Button>
-        <Button asChild>
-          <a
-            href="https://uilab-c35bb7.gitlab.io/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn UILab
-          </a>
+        <Button
+          nativeButton={false}
+          render={
+            <a href="https://ui.ailab.mn" target="_blank" rel="noopener noreferrer" />
+          }
+        >
+          Learn UILab
         </Button>
       </div>
     </div>

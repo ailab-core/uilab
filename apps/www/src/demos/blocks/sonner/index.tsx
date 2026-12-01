@@ -1,9 +1,8 @@
-import type { DemoItem } from "@/demos"
-
-import { SonnerPreview } from "./preview";
-import { SonnerTypesExample } from "./types";
+import type { DemoItem } from "@/demos";
 import { SonnerDescriptionExample } from "./description";
 import { SonnerPositionExample } from "./position";
+import { SonnerPreview } from "./preview";
+import { SonnerTypesExample } from "./types";
 
 export const SonnerDemos: Record<string, DemoItem> = {
   "sonner-preview": {
@@ -21,5 +20,5 @@ export const SonnerDemos: Record<string, DemoItem> = {
   "sonner-position": {
     component: SonnerPositionExample,
     file: "blocks/sonner/position.tsx",
-  }
-}
+  },
+};

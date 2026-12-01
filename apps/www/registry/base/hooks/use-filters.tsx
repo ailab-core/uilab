@@ -8,7 +8,7 @@ const cleanEmptyParams = <T extends Record<string, unknown>>(search: T) => {
     if (
       value === undefined ||
       value === "" ||
-      (typeof value === "number" && isNaN(value))
+      (typeof value === "number" && Number.isNaN(value))
     )
       delete newSearch[key];
   });
